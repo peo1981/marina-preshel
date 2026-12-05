@@ -8,49 +8,123 @@ footer {
 .footer-inner {
   max-width: 1280px;
   margin: 0 auto;
+  padding: 28px 0 22px;
+}
+
+/* Логотип слева, справа реквизиты и строка документов */
+.footer-top {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-logo { flex-shrink: 0; }
+
+.footer-logo-img {
+  height: 96px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: -12px 0;
+}
+
+.footer-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.footer-req {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-req a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 24px;
+  row-gap: 6px;
+  font-size: 13px;
+}
+
+.footer-links a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-req a:hover,
+.footer-req a:focus-visible,
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.footer-disclaimer {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(201, 169, 110, 0.15);
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* EN/HE: прежний футер — логотип и копирайт в одну строку */
+.footer-inner.footer-simple {
   height: 90px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.footer-logo-img {
+.footer-simple .footer-logo-img {
   height: 128px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+  margin: 0;
 }
 
-.footer-socials { display: flex; gap: 10px; }
-
-.footer-social {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid rgba(201, 169, 110, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.4);
-  text-decoration: none;
-  font-size: 16px;
-  transition: 0.2s;
-}
-
-.footer-social:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.footer-copy {
-  font-size: 12px;
+.footer-simple .footer-copy {
   color: rgba(255, 255, 255, 0.2);
 }
 
 @media (max-width: 768px) {
-  .footer-inner {
+  .footer-inner.footer-simple {
     flex-direction: column;
     text-align: center;
+  }
+
+  .footer-simple .footer-logo-img {
+    height: 128px;
+    margin: 0;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-logo-img {
+    height: 80px;
+    margin: -10px 0 -6px;
+  }
+
+  .footer-links {
+    column-gap: 18px;
   }
 }
