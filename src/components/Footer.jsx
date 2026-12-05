@@ -41,10 +41,10 @@ export default function Footer() {
 
           <div className="footer-main">
             <div className="footer-req">
-              <div>{t('footer.name')} · {t('footer.status')}</div>
               <div>
-                {t('footer.inn')} · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                {t('footer.name')} · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </div>
+              <div>{t('footer.inn')} · {t('footer.status')}</div>
             </div>
 
             <div className="footer-links">

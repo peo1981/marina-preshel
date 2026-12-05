@@ -2,7 +2,7 @@ import { useTranslation } from '../i18n/LanguageContext'
 
 export default function Services() {
   const { t } = useTranslation()
-  const card1 = t('services.card1')
+  const products = t('services.products')
   const cards = t('services.cards')
 
   return (
@@ -21,30 +21,24 @@ export default function Services() {
         </div>
 
         <div className="services-grid">
-          {/* Special first card: mini-course */}
-          <div className="service-card">
-            <div className="service-header">
-              <div className="service-icon">📈</div>
-              <div className="service-name">{card1.name}</div>
-            </div>
-            <div className="service-badge">{card1.badge}</div>
-            <div className="service-desc">{card1.desc}</div>
-            <div className="service-meta">
-              <div className="service-label">{t('services.labelIdeal')}</div>
-              <div className="service-value">{card1.ideal}</div>
-              <div className="service-label">{t('services.labelResult')}</div>
-              <div className="service-value">{card1.result}</div>
-              <div className="service-price-row">
-                <a href="#contact" className="service-cta">{t('services.ctaBuy')}</a>
-                {false && (
-                  <div className="service-price">
-                    <span className="service-price-old">{card1.priceOld}</span>
-                    <span className="service-price-new">{card1.priceNew}</span>
-                  </div>
-                )}
+          {/* Собственные продукты Марины: идут первыми, с бейджем */}
+          {products.map(({ icon, name, badge, desc, ideal, result, cta }) => (
+            <div className="service-card" key={name}>
+              <div className="service-header">
+                <div className="service-icon">{icon}</div>
+                <div className="service-name">{name}</div>
+              </div>
+              <div className="service-badge">{badge}</div>
+              <div className="service-desc">{desc}</div>
+              <div className="service-meta">
+                <div className="service-label">{t('services.labelIdeal')}</div>
+                <div className="service-value">{ideal}</div>
+                <div className="service-label">{t('services.labelResult')}</div>
+                <div className="service-value">{result}</div>
+                <a href="#contact" className="service-cta">{cta}</a>
               </div>
             </div>
-          </div>
+          ))}
 
           {cards.map(({ icon, name, desc, ideal, result }) => (
             <div className="service-card" key={name}>
