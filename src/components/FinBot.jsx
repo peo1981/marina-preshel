@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import harryBot from '../assets/harry-bot.png'
-import HarryModal from './HarryModal'
 import { useTranslation } from '../i18n/LanguageContext'
 
+const HARRY_BOT_URL = 'https://t.me/Harry_AI_fin_bot'
+
 export default function FinBot() {
-  const [modalOpen, setModalOpen] = useState(false)
   const { t } = useTranslation()
 
   const features = t('finbot.features')
@@ -33,9 +32,14 @@ export default function FinBot() {
               <p className="finbot-intro">
                 {t('finbot.intro')}
               </p>
-              <button className="finbot-cta" onClick={() => setModalOpen(true)}>
+              <a
+                className="finbot-cta"
+                href={HARRY_BOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t('finbot.cta')}
-              </button>
+              </a>
             </div>
 
             <div className="finbot-header-right">
@@ -91,12 +95,14 @@ export default function FinBot() {
               <span>{t('finbot.bottomSpan')}</span>
             </p>
             <div className="finbot-bottom-btns">
-              <button
+              <a
                 className="btn-primary finbot-btn-tg"
-                onClick={() => setModalOpen(true)}
+                href={HARRY_BOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 {t('finbot.btnTg')}
-              </button>
+              </a>
               <a href="#contact" className="btn-outline finbot-btn-consult">
                 {t('finbot.btnConsult')}
               </a>
@@ -105,8 +111,6 @@ export default function FinBot() {
 
         </div>
       </section>
-
-      {modalOpen && <HarryModal onClose={() => setModalOpen(false)} />}
     </>
   )
 }
