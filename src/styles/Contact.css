@@ -56,6 +56,13 @@
   margin-bottom: 3px;
 }
 
+.contact-note {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 @media (max-width: 1024px) {
   .contact-grid { grid-template-columns: 1fr; gap: 48px; }
 }

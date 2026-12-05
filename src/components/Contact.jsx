@@ -22,7 +22,9 @@ const contactLinks = [
 ]
 
 export default function Contact() {
-  const { t } = useTranslation()
+  const { t, lang } = useTranslation()
+  // Требование законодательства РФ: пометка о Meta только в русской версии
+  const isRu = lang === 'ru'
 
   return (
     <section className="contact" id="contact">
@@ -47,11 +49,19 @@ export default function Contact() {
               >
                 <div className="contact-link-icon">{icon}</div>
                 <div>
-                  <div className="contact-link-label">{label}</div>
+                  <div className="contact-link-label">
+                    {label}{isRu && label === 'Instagram' && '*'}
+                  </div>
                   <div>{value}</div>
                 </div>
               </a>
             ))}
+            {isRu && (
+              <p className="contact-note">
+                * Instagram принадлежит компании Meta, деятельность которой признана
+                экстремистской и запрещена на территории РФ.
+              </p>
+            )}
           </div>
         </div>
       </div>
